@@ -22,8 +22,22 @@ read_list() {
 }
 
 create_directories() {
-    sudo pacman -S --noconfirm --needed xdg-user-dirs
+  sudo pacman -S --noconfirm --needed xdg-user-dirs
+  xdg-user-dirs-update
+
+  # Point Templates, Public and Projects at $HOME (this disables them)
+  sed -i \
+    -e 's|^XDG_TEMPLATES_DIR=.*|XDG_TEMPLATES_DIR="$HOME"|' \
+    -e 's|^XDG_PUBLICSHARE_DIR=.*|XDG_PUBLICSHARE_DIR="$HOME"|' \
+    -e 's|^XDG_PROJECTS_DIR=.*|XDG_PROJECTS_DIR="$HOME"|' \
+    ~/.config/user-dirs.dirs
+
+    # Remove the now-unused folders (rmdir only deletes empty dirs, so it's safe)
+    rmdir ~/Templates ~/Public ~/Projects 2>/dev/null || true
+
+    # Run again so everything is consistent
     xdg-user-dirs-update
+
     mkdir -p ~/Pictures/Screenshots ~/Videos/recordings ~/Myfile ~/Developer ~/.config ~/.local/bin
 }
 
