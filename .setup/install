@@ -22,7 +22,7 @@ read_list() {
 }
 
 create_directories() {
-    mkdir -p ~/Myfile ~/Developer ~/.config ~/.local/bin
+    mkdir -p ~/Desktop ~/Documents ~/Downloads ~/Videos/recordings ~/Myfile ~/Developer ~/.config ~/.local/bin
 }
 
 apply_pacman_conf() {
@@ -92,10 +92,6 @@ install_packages() {
         paru -S --needed --noconfirm "${missing[@]}"
     fi
 
-    mapfile -t apps < <(read_list "$SETUP_DIRECTORY/flatpak-packages")
-    if [ "${#apps[@]}" -gt 0 ]; then
-        flatpak install --user -y flathub "${apps[@]}"
-    fi
 }
 
 setup_greetd() {
@@ -116,6 +112,29 @@ setup_stow() {
 set_default_shell() {
     sudo pacman -S --noconfirm --needed zsh
     sudo chsh -s /usr/bin/zsh "$USER"
+}
+
+setup_warp() {
+    sudo systemctl enable --now warp-svc
+    # wait for the daemon socket to come up
+    sleep 3
+    if ! warp-cli registration show &> /dev/null; then
+        warp-cli --accept-tos registration new
+    fi
+    warp-cli --accept-tos connect
+}
+
+setup_ssh() {
+    sudo systemctl enable --now sshd
+}
+
+setup_power_profiles() {
+    sudo systemctl enable --now power-profiles-daemon
+}
+
+setup_libvirt() {
+    sudo systemctl enable --now libvirtd
+    sudo usermod -aG libvirt "$USER"
 }
 
 enable_user_services() {
@@ -145,7 +164,11 @@ run_step "Setting up NetworkManager"           setup_network_manager
 run_step "Setting up the firewall"             setup_firewall
 run_step "Setting up brightness control"       setup_brightness_control
 run_step "Enabling fstrim"                     enable_fstrim
-run_step "Installing AUR and Flatpak packages" install_packages
+run_step "Installing AUR packages"             install_packages
+run_step "Setting up Cloudflare WARP"          setup_warp
+run_step "Enabling SSH"                        setup_ssh
+run_step "Enabling power-profiles-daemon"      setup_power_profiles
+run_step "Setting up libvirt"                  setup_libvirt
 run_step "Setting up greetd"                   setup_greetd
 run_step "Stowing dotfiles"                    setup_stow
 run_step "Setting zsh as default shell"        set_default_shell
