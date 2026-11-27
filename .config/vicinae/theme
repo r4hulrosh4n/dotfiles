@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -e
+
+THEME_DIR="$HOME/.local/share/vicinae/themes"
+mkdir -p "$THEME_DIR"
+
+cat > "$THEME_DIR/monochrome.toml" << 'EOF'
+[meta]
+version = 1
+name = "Monochrome"
+description = "Quiet monochrome interface"
+variant = "dark"
+inherits = "vicinae-dark"
+
+[colors.core]
+background = "#0E0E0E"
+foreground = "#D8D8D8"
+secondary_background = "#151515"
+border = "#242424"
+accent = "#B0B0B0"
+
+[colors.accents]
+blue = "#999999"
+green = "#A3A3A3"
+magenta = "#969696"
+orange = "#A8A8A8"
+purple = "#9C9C9C"
+red = "#A0A0A0"
+yellow = "#B0B0B0"
+cyan = "#999999"
+EOF
+
+vicinae theme set monochrome
