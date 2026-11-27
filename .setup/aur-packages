@@ -1,4 +1,5 @@
 amberol
+atuin
 android-sdk-build-tools
 android-sdk-cmdline-tools-latest
 android-sdk-platform-tools
@@ -58,7 +59,10 @@ prettier
 python-dbus
 python-pip
 python-pipx
+power-profiles-daemon
 qemu-desktop
+qemu-hw-display-virtio-gpu-gl
+qemu-hw-display-virtio-vga-gl
 quickshell
 ranger
 repgrep
@@ -78,6 +82,7 @@ tree-sitter-cli
 ttf-apple-emoji
 ttf-font-awesome
 ttf-jetbrains-mono
+ttf-jetbrains-mono-nerd
 unzip
 vicinae-bin
 virt-manager
@@ -90,6 +95,6 @@ xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk
 xwayland-satellite
 zed
-zen-browser
+zen-browser-bin
 zoxide
 zsh

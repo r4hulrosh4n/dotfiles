@@ -68,7 +68,6 @@ alias cl='clear'
 alias fv='fzf -m --reverse --preview="bat --number --color=always {}" | xargs -r nvim'
 alias emulator='QT_QPA_PLATFORM=xcb emulator'
 
-. "$HOME/.atuin/bin/env"
 eval "$(fzf --zsh)"
 eval "$(atuin init zsh)"
 eval "$(zoxide init zsh)"

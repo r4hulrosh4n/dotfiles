@@ -13,7 +13,8 @@ binds {
   Mod+Z { spawn "zeditor"; }
   Mod+W { spawn "zen-browser";}
   Mod+Shift+C { spawn "hyprpicker" "-a";}
-  Mod+U { spawn "sh" "-c" "pkill -x wlinhibit || (wlinhibit & sleep 0.2); pkill -RTMIN+8 waybar"; }
+  // Mod+U { spawn "sh" "-c" "pkill -x wlinhibit || (wlinhibit & sleep 0.2); pkill -RTMIN+8 waybar"; }
+  Mod+U { spawn "sh" "-c" "if systemctl --user is-active --quiet swayidle.service; then systemctl --user stop swayidle.service; else systemctl --user start swayidle.service; fi; pkill -RTMIN+8 waybar"; }
   Mod+G { spawn "~/.local/bin/ai-replace-selection"; }
   Mod+D { spawn "vicinae" "dictation" "toggle"; }
 

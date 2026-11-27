@@ -31,11 +31,11 @@
   },
 
   "custom/caffeine": {
-    "exec": "pgrep -x wlinhibit >/dev/null && printf '  CAF' || printf ''",
+    "exec": "systemctl --user is-active --quiet swayidle.service || printf '\\uf0f4 CAF'",
     "interval": 2,
     "signal": 8,
     "tooltip": false
-  },
+},
 
   "niri/workspaces": {
     "format": "",
