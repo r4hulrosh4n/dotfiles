@@ -1,0 +1,27 @@
+binds {
+  // Focus / move windows and columns
+  Mod+L { focus-column-right-or-first; }
+  Mod+H { focus-column-left-or-last; }
+  Mod+K { focus-window-or-workspace-up; }
+  Mod+J { focus-window-or-workspace-down;}
+  Alt+Tab { focus-column-right-or-first; }
+  Alt+Shift+Tab { focus-column-left-or-last; }
+
+  Mod+Shift+L { move-column-right; }
+  Mod+Shift+H { move-column-left; }
+  Mod+Shift+J { move-window-down-or-to-workspace-down; }
+  Mod+Shift+K { move-window-up-or-to-workspace-up; }
+  Mod+Shift+9 { move-column-to-first; }
+  Mod+Shift+0  { move-column-to-last; }
+
+  // Monitor focus/move
+  mod+ctrl+h  { focus-monitor-left; }
+  mod+ctrl+l { focus-monitor-right; }
+  mod+ctrl+j  { focus-monitor-down; }
+  mod+ctrl+k    { focus-monitor-up; }
+
+  Mod+Shift+Ctrl+H  { move-column-to-monitor-left; }
+  Mod+Shift+Ctrl+L { move-column-to-monitor-right; }
+  Mod+Shift+Ctrl+J  { move-column-to-monitor-down; }
+  Mod+Shift+Ctrl+K    { move-column-to-monitor-up; }
+}

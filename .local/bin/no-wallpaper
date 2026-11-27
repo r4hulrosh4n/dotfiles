@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Closes Zen tabs whose title mentions wallpapers.
+
+PATTERN='wallpaper|wallhaven|wallhere|alphacoders|wallpaperflare|moewalls|motionbgs|desktophut|live wallpaper|4k backgrounds|desktop background'
+
+niri msg --json event-stream \
+  | jq --unbuffered -r --arg p "$PATTERN" '
+      select(.WindowOpenedOrChanged)
+      | .WindowOpenedOrChanged.window
+      | select((.app_id // "") | test("^zen"; "i"))
+      | select((.title // "") | test($p; "i"))
+      | .id' \
+  | while read -r id; do
+      niri msg action focus-window --id "$id"
+      sleep 0.15
+      wtype -M ctrl -k w -m ctrl          # close the active tab
+      notify-send -u low "Nope." "You already have a wallpaper. Go do something else."
+      sleep 0.5
+    done

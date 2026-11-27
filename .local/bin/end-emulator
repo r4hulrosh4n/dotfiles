@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# @raycast.schemaVersion 1
+# @raycast.title Stop Emulator
+# @raycast.mode silent
+
+export PATH="$PATH:$HOME/Android/Sdk/emulator:$HOME/Android/Sdk/platform-tools"
+
+pkill -9 -x emulator
+pkill -9 -f "[q]emu-system"
+pkill -9 -f "[e]mulator.*crash-service"
+adb kill-server

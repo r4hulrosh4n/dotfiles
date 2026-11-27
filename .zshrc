@@ -66,6 +66,7 @@ alias l2='lt -a -L 2'
 alias l3='lt -a -L 3'
 alias cl='clear'
 alias fv='fzf -m --reverse --preview="bat --number --color=always {}" | xargs -r nvim'
+alias emulator='QT_QPA_PLATFORM=xcb emulator'
 
 . "$HOME/.atuin/bin/env"
 eval "$(fzf --zsh)"
@@ -91,3 +92,5 @@ export PATH=~/.npm-global/bin:$PATH
 export PF_INFO="ascii title os host kernel pkgs memory disk palette"
 
 export PATH=/home/rahul/.opencode/bin:$PATH
+export ANDROID_HOME=/opt/android-sdk
+export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator

@@ -11,51 +11,72 @@
 {
    "$schema": "https://vicinae.com/schemas/config.json",
    "close_on_focus_loss": false,
+   "activate_on_single_click": true,
+   "favicon_service": "twenty",
    "search_files_in_root": false,
+   "tray": {
+      "enabled": false
+   },
    "font": {
+      "rendering": "native",
       "normal": {
          "size": 10.5
       }
    },
+   "theme": {
+      "dark": {
+         "name": "monochrome",
+         "icon_theme": "Default"
+      }
+   },
    "launcher_window": {
-      "opacity": 1,
+      "rounding": 16,
+      "opacity": 0.8,
       "client_side_decorations": {
+         "enabled": true,
+         "border_width": 1,
+         "shadow_size": 12
+      },
+      "compact_mode": {
+         "enabled": false
+      },
+      "floating_status_bar": false,
+      "layer_shell": {
+         "layer": "overlay",
+         "keyboard_interactivity": "exclusive",
          "enabled": true
       },
-      "layer_shell": {
-         "enabled": true,
-         "keyboard_interactivity": "exclusive",
-         "layer": "overlay"
-      }
+      "material": "blur"
    },
    "favorites": [],
    "providers": {
       "@Gelei/store.vicinae.bluetooth": {
-         "enabled": true,
          "preferences": {
             "connectionToggleable": false
          },
          "entrypoints": {
-            "devices": {
-               "enabled": true
+            "bluetooth-off": {
+               "enabled": false
+            },
+            "bluetooth-on": {
+               "enabled": false
             },
             "discoverable": {
                "enabled": false
-            },
-            "scan": {
-          "enabled": true
-        }
-      }
-    },
-
-  "@dagimg-dot/store.vicinae.wifi-commander": {
-    "enabled": true,
-    "entrypoints": {
-      "manage-saved-networks": {
-        "enabled": true
+            }
+         }
       },
-      "restart-wifi": {
-        "enabled": false
+      "@dagimg-dot/store.vicinae.wifi-commander": {
+         "enabled": true,
+         "preferences": {
+            "network-cli-tool": "nmcli"
+         },
+         "entrypoints": {
+            "manage-saved-networks": {
+               "enabled": true
+            },
+            "restart-wifi": {
+               "enabled": false
             },
             "scan-wifi": {
                "enabled": true
@@ -65,6 +86,63 @@
             },
             "toggle-wifi-on": {
                "enabled": false
+            }
+         }
+      },
+      "@leonkohli/store.vicinae.process-manager": {
+         "preferences": {
+            "refresh-interval": "2000",
+            "sort-by-memory": false,
+            "show-system-processes": false,
+            "show-pid": true,
+            "show-path": false,
+            "search-in-paths": true,
+            "search-in-pid": true,
+            "close-window-after-kill": false,
+            "clear-search-after-kill": false,
+            "process-limit": "100"
+         },
+         "entrypoints": {
+            "processes": {
+               "enabled": false
+            }
+         }
+      },
+      "@maggie/store.raycast.todo-list": {
+         "entrypoints": {
+            "export-todos": {
+               "enabled": false
+            },
+            "import-todos": {
+               "enabled": false
+            }
+         }
+      },
+      "ai": {
+         "enabled": true,
+         "preferences": {
+            "providers": {
+               "openrouter": {
+                  "type": "openrouter",
+                  "fields": {}
+               }
+            },
+            "defaultModel": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+            "instructions": "",
+            "enableTools": true
+         },
+         "entrypoints": {
+            "chat": {
+               "enabled": false
+            },
+            "conversations": {
+               "enabled": true
+            },
+            "last-chat": {
+               "enabled": false
+            },
+            "quick": {
+               "enabled": true
             }
          }
       },
@@ -86,22 +164,76 @@
             "bssh": {
                "enabled": false
             },
+            "btop": {
+               "enabled": true
+            },
             "bvnc": {
+               "enabled": false
+            },
+            "cmake-gui": {
                "enabled": false
             },
             "com.cloudflare.WarpTaskbar": {
                "enabled": false
             },
+            "com.stremio.Stremio": {
+               "enabled": true
+            },
+            "designer": {
+               "enabled": false
+            },
+            "jconsole-java-openjdk": {
+               "enabled": false
+            },
+            "jconsole-java17-openjdk": {
+               "enabled": false
+            },
+            "jshell-java-openjdk": {
+               "enabled": false
+            },
+            "jshell-java17-openjdk": {
+               "enabled": false
+            },
             "linguist": {
+               "enabled": false
+            },
+            "lstopo": {
+               "enabled": false
+            },
+            "nm-connection-editor": {
+               "enabled": false
+            },
+            "nvim": {
                "enabled": false
             },
             "org.freedesktop.IBus.Setup": {
                "enabled": false
             },
+            "org.gnome.font-viewer": {
+               "enabled": true
+            },
             "qdbusviewer": {
                "enabled": false
             },
+            "qt5ct": {
+               "enabled": false
+            },
+            "qt6ct": {
+               "enabled": false
+            },
+            "qv4l2": {
+               "enabled": false
+            },
             "qvidcap": {
+               "enabled": false
+            },
+            "ranger": {
+               "enabled": false
+            },
+            "vicinae": {
+               "enabled": false
+            },
+            "vim": {
                "enabled": false
             },
             "xgps": {
@@ -109,12 +241,18 @@
             },
             "xgpsspeed": {
                "enabled": false
+            },
+            "zellij": {
+               "enabled": false
             }
          }
       },
       "browser-extension": {
          "enabled": false,
          "entrypoints": {
+            "browse-tabs": {
+               "enabled": true
+            },
             "shortcut-active-tab": {
                "enabled": false
             }
@@ -177,6 +315,12 @@
             "search-emojis": {
                "enabled": false
             },
+            "search-tray": {
+               "enabled": false
+            },
+            "show-logs": {
+               "enabled": false
+            },
             "sponsor": {
                "enabled": false
             },
@@ -188,6 +332,36 @@
       "developer": {
          "enabled": false
       },
+      "dictation": {
+         "enabled": true,
+         "preferences": {
+            "model": "local:whisper-small-q5_1",
+            "language": "en",
+            "sound": true,
+            "pauseMedia": true,
+            "dictationAction": "copy"
+         },
+         "entrypoints": {
+            "add-vocab": {
+               "enabled": false
+            },
+            "create-style": {
+               "enabled": false
+            },
+            "dictate": {
+               "enabled": true
+            },
+            "history": {
+               "enabled": false
+            },
+            "styles": {
+               "enabled": false
+            },
+            "vocab": {
+               "enabled": false
+            }
+         }
+      },
       "files": {
          "enabled": false,
          "entrypoints": {
@@ -197,10 +371,56 @@
          }
       },
       "font": {
-         "enabled": false
+         "enabled": true,
+         "entrypoints": {
+            "browse": {
+               "enabled": true
+            }
+         }
       },
       "manage-shortcuts": {
          "enabled": false
+      },
+      "media": {
+         "enabled": true,
+         "entrypoints": {
+            "next-track": {
+               "enabled": true
+            },
+            "now-playing": {
+               "enabled": false
+            },
+            "play-pause": {
+               "enabled": true
+            },
+            "previous-track": {
+               "enabled": false
+            },
+            "toggle-mute": {
+               "enabled": false
+            },
+            "volume-0": {
+               "enabled": false
+            },
+            "volume-100": {
+               "enabled": false
+            },
+            "volume-25": {
+               "enabled": false
+            },
+            "volume-50": {
+               "enabled": false
+            },
+            "volume-75": {
+               "enabled": false
+            },
+            "volume-down": {
+               "enabled": false
+            },
+            "volume-up": {
+               "enabled": false
+            }
+         }
       },
       "power": {
          "enabled": false,
@@ -208,11 +428,17 @@
             "hibernate": {
                "enabled": false
             },
+            "lock": {
+               "enabled": false
+            },
             "logout": {
                "enabled": false
             },
+            "power-off": {
+               "enabled": false
+            },
             "reboot": {
-               "enabled": true
+               "enabled": false
             },
             "sleep": {
                "enabled": false
@@ -226,7 +452,29 @@
          }
       },
       "raycast-compat": {
-         "enabled": true
+         "enabled": true,
+         "entrypoints": {
+            "store": {
+               "enabled": true
+            }
+         }
+      },
+      "scripts": {
+         "preferences": {
+            "customDirs": [
+               "/home/rahul/.local/bin"
+            ]
+         }
+      },
+      "snippets": {
+         "enabled": false,
+         "preferences": {
+            "enabled": true,
+            "undo": true,
+            "layout": "",
+            "prePasteDelay": "0",
+            "keyDelay": "2"
+         }
       },
       "system": {
          "enabled": false,
@@ -235,7 +483,7 @@
                "enabled": false
             },
             "run": {
-               "enabled": true
+               "enabled": false
             }
          }
       },

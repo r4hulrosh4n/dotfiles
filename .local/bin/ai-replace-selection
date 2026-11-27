@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# MODEL="openrouter:nvidia/nemotron-3.5-lightning:free"
+MODEL="openrouter:deepseek/deepseek-v4.1-flash-1017"
+
+SYSTEM="Rewrite the user's text so it is correct and reads naturally. Fix errors and improve word choice, keep the meaning and capitalization style. Reply with only the rewritten text."
+
+# Copy selected text
+wtype -M ctrl c
+sleep 0.3
+text=$(wl-paste --no-newline)
+[ -z "$text" ] && exit 1
+
+# Correct text
+result=$(vicinae ai ask -m "$MODEL" --system "$SYSTEM" "$text") || {
+    notify-send "ai-replace" "Model call failed"
+    exit 1
+}
+[ -z "$result" ] && exit 1
+
+# Don't paste if the model rambled
+if [ "${#result}" -gt $((${#text} * 2 + 20)) ]; then
+    notify-send "ai-replace" "Model returned too much text, not pasting"
+    exit 1
+fi
+
+# Replace selected text
+printf '%s' "$result" | wl-copy
+sleep 0.2
+wtype -M ctrl v

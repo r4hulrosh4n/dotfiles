@@ -1,0 +1,13 @@
+// Set environment variables for apps
+environment {
+  QT_QPA_PLATFORM "wayland"
+  XDG_CURRENT_DESKTOP "niri"
+  ZED_WINDOW_DECORATIONS "server"
+  XDG_SESSION_TYPE "wayland"
+  MANGOHUD "0"
+  MANGOHUD_DLSYM "1"
+  EDITOR "nvim"
+}
+
+// Prefer server-side decorations over client-side
+prefer-no-csd

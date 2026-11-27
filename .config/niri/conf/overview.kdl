@@ -1,0 +1,10 @@
+overview {
+  backdrop-color "#1e1e1e"
+  zoom 0.35
+  workspace-shadow {
+    off
+    softness 100
+    spread 4
+    offset x=20 y=20
+  }
+}

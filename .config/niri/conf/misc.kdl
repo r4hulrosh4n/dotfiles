@@ -1,0 +1,19 @@
+// Hotkey overlay (shows all keybindings)
+hotkey-overlay {
+  skip-at-startup
+}
+
+// Touch gestures
+gestures {
+  hot-corners {
+    off
+    bottom-left
+  }
+}
+
+// Cursor settings
+cursor {
+  xcursor-theme "phinger-cursors-light"
+  xcursor-size 24
+  hide-when-typing
+}

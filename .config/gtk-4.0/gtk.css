@@ -1,6 +1,7 @@
 @define-color surface-strongest rgb(10, 10, 10);
 @define-color surface-strong rgb(20, 20, 20);
 @define-color surface-moderate rgb(28, 28, 28);
+
 @define-color surface-weak rgb(34, 34, 34);
 @define-color surface-weakest rgb(40, 40, 40);
 
@@ -88,7 +89,6 @@
 @define-color sidebar_backdrop_color @surface-strongest;
 @define-color sidebar_shade_color @surface-strongest;
 
-
 /*
 window contents {
     background: @surface-strongest;
@@ -96,16 +96,16 @@ window contents {
 }
 */
 
-popover contents, popover arrow {
-	background: @surface-weakest;
+popover contents,
+popover arrow {
+  background: @surface-weakest;
 }
 
 .solid-csd {
-	padding: 0;
+  padding: 0;
 }
 
 headerbar {
-    padding: 0.3em;
-    padding-top: calc(0.3em + 3px);
+  padding: 0.3em;
+  padding-top: calc(0.3em + 3px);
 }
-

@@ -1,0 +1,23 @@
+binds {
+  // Scroll bindings
+  Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+  Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+  Mod+Alt+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+  Mod+Alt+WheelScrollUp cooldown-ms=150 { move-column-to-workspace-up; }
+
+  Mod+WheelScrollRight cooldown-ms=150 { focus-column-right; }
+  Mod+WheelScrollLeft cooldown-ms=150 { focus-column-left; }
+  Mod+Alt+WheelScrollRight cooldown-ms=150 { move-column-right; }
+  Mod+Alt+WheelScrollLeft cooldown-ms=150 { move-column-left; }
+
+  Mod+Shift+WheelScrollDown cooldown-ms=150 { focus-column-right; }
+  Mod+Shift+WheelScrollUp cooldown-ms=150 { focus-column-left; }
+  Mod+Ctrl+Shift+WheelScrollDown cooldown-ms=150 { focus-column-right; }
+  Mod+Ctrl+Shift+WheelScrollUp cooldown-ms=150 { focus-column-left; }
+
+  Alt+WheelScrollDown cooldown-ms=150 {spawn "sh" "-c" "niri msg action set-window-height -15%; niri msg action set-window-width -15%"; }
+  Alt+WheelScrollUp cooldown-ms=150 {spawn "sh" "-c" "niri msg action set-window-height +15%; niri msg action set-window-width +15%"; }
+
+  Mod+TouchpadScrollDown { spawn "light" "-A" "1"; }
+  Mod+TouchpadScrollUp   { spawn "light" "-U" "1"; }
+}

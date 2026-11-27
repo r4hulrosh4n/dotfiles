@@ -1,118 +1,166 @@
 {
   "position": "top",
-    "height": 0,
+  "height": 0,
+  "spacing": 0,
+  "layer": "top",
+  "output": "eDP-1",
+  "fixed-center": true,
+  "modules-left": ["niri/workspaces", "mpris"],
+  "modules-right": ["custom/recording", "custom/caffeine", "network", "pulseaudio", "battery", "cpu", "memory", "temperature", "power-profiles-daemon", "custom/notification", "clock", "tray"],
+  // "modules-right": ["custom/recording", "custom/caffeine", "network", "pulseaudio", "battery", "backlight", "cpu", "memory", "temperature", "clock", "tray"],
+
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "\uf0f3 Center",
+      "none": "\uf0a2 Center",
+      "dnd-notification": "\uf1f6 Silent",
+      "dnd-none": "\uf1f7 Silent",
+      "inhibited-notification": "\uf0f3 Center",
+      "inhibited-none": "\uf0a2 Center",
+      "dnd-inhibited-notification": "\uf1f6 Silent",
+      "dnd-inhibited-none": "\uf1f7 Silent"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
+  "custom/caffeine": {
+    "exec": "pgrep -x wlinhibit >/dev/null && printf '  CAF' || printf ''",
+    "interval": 2,
+    "signal": 8,
+    "tooltip": false
+  },
+
+  "niri/workspaces": {
+    "format": "",
+    "on-scroll-up": "niri msg action focus-workspace-up",
+    "on-scroll-down": "niri msg action focus-workspace-down"
+  },
+
+  "mpris": {
+    "format": "  {title} · {artist}",
+    "format-paused": "  {title} · {artist}",
+    "format-stopped": "",
+    "status-icons": {
+      "playing": "",
+      "paused": ""
+    },
+    "title-len": 24,
+    "artist-len": 16,
+    "max-length": 40,
+    "ellipsis": "…",
+    "tooltip-format": "{position} / {length}",
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-click-middle": "playerctl previous"
+  },
+
+  "tray": {
     "spacing": 0,
-    "layer": "top",
-    "output": "eDP-1",
-    "fixed-center": true,
+  },
 
-    "modules-right": ["custom/recording", "network", "pulseaudio", "battery", "backlight", "cpu", "memory", "temperature", "power-profiles-daemon", "clock", "tray"],
+  "clock": {
+    "timezone": "Asia/Kolkata",
+    "format": "󰅐 {:%a %I:%M %p}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "format-alt": "󰃰 {:%a %d.%m.%Y %I:%M %p}"
+  },
 
-    "tray": {
-      "spacing": 0,
+  "cpu": {
+    "format": "󰍛 {usage}%",
+    "tooltip": true
+  },
+
+  "memory": {
+    "format": "󰘚 {}%"
+  },
+
+  "temperature": {
+    "critical-threshold": 70,
+    "interval": 3,
+    "format": "{icon} {temperatureC}°C",
+    "format-icons": ["󱃃", "󰔏", "󱃂"]
+  },
+
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": ["󰛩", "󱩎", "󱩏", "󱩐", "󱩑", "󱩒", "󱩓", "󱩔", "󱩕", "󱩖", "󰛨"],
+    "on-click": "light -S 0.1",
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+
+  "battery": {
+    "interval": 10,
+    "states": {
+      "critical": 20
     },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+  },
 
-    "custom/media": {
-      "exec": "p=$(playerctl -l 2>/dev/null | while read -r pl; do playerctl --player=\"$pl\" status 2>/dev/null | grep -q Playing && echo \"$pl\" && break; done); [ -z \"$p\" ] && p=$(playerctl -l 2>/dev/null | head -n1); [ -z \"$p\" ] && exit 0; s=$(playerctl --player=\"$p\" status 2>/dev/null); t=$(playerctl --player=\"$p\" metadata --format '{{title}}' 2>/dev/null); [ -z \"$t\" ] && exit 0; [ ${#t} -gt 35 ] && t=\"${t:0:35}...\"; if [ \"$s\" = \"Playing\" ]; then echo \"󰌳 $t\"; elif [ \"$s\" = \"Paused\" ]; then echo \"󰼄 $t\"; else echo \"$t\"; fi",
-      "interval": 2
-    },
+  "network": {
+    "format-wifi": "{icon} {essid}",
+    "tooltip-format-wifi": "Signal strength: {signalStrength}%\nLocal IP: {ipaddr}\nGateway: {gwaddr}",
+    "format-ethernet": "󰈀 {ifname}",
+    "tooltip-format": "Local IP: {ipaddr}\nGateway: {gwaddr}",
+    "format-linked": "󰀦 {ifname} (No IP)",
+    "format-disconnected": "󰀦 {ifname}",
+    "format-alt": "{ipaddr}/{cidr} - {bandwidthDownBits}",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"]
+  },
 
-    "clock": {
-      "timezone": "Asia/Kolkata",
-      "format": "󰙹 {:%a %I:%M %p}",
-      "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-      "format-alt": " {:%a %d.%m.%Y %I:%M %p}"
+  "pulseaudio": {
+    "scroll-step": 1,
+    "format": "{icon} {volume}% {format_source}",
+    "format-bluetooth": "{icon} {volume}%  {format_source}",
+    "format-bluetooth-muted": "<span>󰖁</span> {volume}%  {format_source}",
+    "format-muted": "󰖁 {volume}% {format_source}",
+    "format-source": "󰍬",
+    "format-source-muted": "󰍭",
+    "format-icons": {
+      "headphone": "󰋋",
+      "default": ["󰕿", "󰖀", "󰕾"],
+      "headphone": "",
+      "hands-free": "",
+      "headset": "󰋋",
     },
+    "on-click": "pactl set-sink-mute 0 toggle",
+    "on-click-middle": "pavucontrol",
+    "on-click-right": "pactl set-source-mute 0 toggle"
+  },
 
-    "cpu": {
-      "format": "󰍛 {usage}%",
-      "tooltip": true
-    },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+    "tooltip": true,
+    "format-icons": {
+      "default": "󱐋",
+      "performance": " Max",
+      "balanced": " Mid",
+      "power-saver": " Eco"
+    }  
+  },
 
-    "memory": {
-      "format": "󰘚 {}%"
-    },
+  "custom/recording": {
+    "exec": "pgrep wl-screenrec > /dev/null && echo '󰻃 REC' || echo ''",
+    "interval": 2
+  },
 
-    "temperature": {
-      "critical-threshold": 70,
-      "interval": 3,
-      "format": "{icon} {temperatureC}°C",
-      "format-icons": ["󱃃", "󰔏", "󱃂"]
-    },
-
-    "backlight": {
-      "format": "{icon} {percent}%",
-      "format-icons": ["󰛩", "󱩎", "󱩏", "󱩐", "󱩑", "󱩒", "󱩓", "󱩔", "󱩕", "󱩖", "󰛨"],
-      "on-click": "light -S 0.1",
-      "on-scroll-up": "brightnessctl set +5%",
-      "on-scroll-down": "brightnessctl set 5%-"
-    },
-
-    "battery": {
-      "interval": 10,
-      "states": {
-        "critical": 25
-      },
-      "format": "{icon} {capacity}%",
-      "format-charging": "󰂄 {capacity}%",
-      "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
-    },
-
-    "network": {
-      "format-wifi": "{icon} {essid}",
-      "tooltip-format-wifi": "Signal strength: {signalStrength}%\nLocal IP: {ipaddr}\nGateway: {gwaddr}",
-      "format-ethernet": "󰈀 {ifname}",
-      "tooltip-format": "Local IP: {ipaddr}\nGateway: {gwaddr}",
-      "format-linked": "󰀦 {ifname} (No IP)",
-      "format-disconnected": "󰀦 {ifname}",
-      "format-alt": "{ipaddr}/{cidr} - {bandwidthDownBits}",
-      "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"]
-    },
-
-    "pulseaudio": {
-      "scroll-step": 1,
-      "format": "{icon} {volume}% {format_source}",
-      "format-bluetooth": "{icon} {volume}%  {format_source}",
-      "format-bluetooth-muted": "<span>󰖁</span> {volume}%  {format_source}",
-      "format-muted": "󰖁 {volume}% {format_source}",
-      "format-source": "󰍬",
-      "format-source-muted": "󰍭",
-      "format-icons": {
-        "headphone": "󰋋",
-        "default": ["󰕿", "󰖀", "󰕾"],
-        "headphone": "",
-        "hands-free": "",
-        "headset": "󰋋",
-      },
-      "on-click": "pactl set-sink-mute 0 toggle",
-      "on-click-middle": "pavucontrol",
-      "on-click-right": "pactl set-source-mute 0 toggle"
-    },
-
-    "power-profiles-daemon": {
-      "format": "{icon}",
-      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-      "tooltip": true,
-      "format-icons": {
-        "default": "󱐋",
-        "performance": "󱐋 High",
-        "balanced": "󱓝 Base",
-        "power-saver": "󰌪 Save"
-      }  
-    },
-
-    "custom/recording": {
-      "exec": "pgrep wl-screenrec > /dev/null && echo '󰻃 REC' || echo ''",
-      "interval": 2
-    },
-
-    "bluetooth": {
-      "format": "",
-      "format-connected": "󰂯 {device_alias}",
-      "format-connected-battery": "󰂯 {device_alias} {device_battery_percentage}%",
-      "tooltip-format": "{device_enumerate}",
-      "tooltip-format-connected": "{device_enumerate}",
-      "tooltip-format-enumerate-connected": "{device_alias}",
-      "tooltip-format-enumerate-connected-battery": "{device_alias} ({device_battery_percentage}%)"
-    },
+  "bluetooth": {
+    "format": "",
+    "format-connected": "󰂯 {device_alias}",
+    "format-connected-battery": "󰂯 {device_alias} {device_battery_percentage}%",
+    "tooltip-format": "{device_enumerate}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias} ({device_battery_percentage}%)"
+  },
 }

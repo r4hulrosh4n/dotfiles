@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# ram-watch: notify when RAM runs low.
+#
+#   - Warning at WARN% (default 85): one notification, then quiet.
+#     Re-arms after usage drops below WARN - 5.
+#   - Critical at CRIT% (default 93): up to MAX_CRIT notifications,
+#     one every REPEAT seconds, for as long as usage stays at/above CRIT.
+#     When usage drops below CRIT the cycle ends silently; climbing back
+#     to CRIT starts a fresh cycle.
+#
+# Icons are generated at startup into $ICONS (no extra files to keep).
+#
+# Test quickly:  WARN=10 CRIT=20 REPEAT=5 INTERVAL=2 ram-watch
+
+set -u
+
+WARN=${WARN:-85}
+CRIT=${CRIT:-93}
+INTERVAL=${INTERVAL:-15}   # seconds between checks
+REPEAT=${REPEAT:-60}       # seconds between critical notifications
+MAX_CRIT=${MAX_CRIT:-3}    # max critical notifications per cycle
+ICONS=${ICONS:-${XDG_CACHE_HOME:-$HOME/.cache}/ram-watch}
+
+command -v notify-send >/dev/null || { echo "ram-watch: notify-send not found" >&2; exit 1; }
+
+# mk <name> <color>: RAM stick icon in the same style as the battery icons
+mk() {
+  cat > "$ICONS/$1.svg" <<SVG
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="6" y="18" width="52" height="26" rx="6" fill="none" stroke="$2" stroke-width="3" opacity=".55"/>
+  <rect x="12" y="24" width="10" height="14" rx="3" fill="$2"/>
+  <rect x="27" y="24" width="10" height="14" rx="3" fill="$2"/>
+  <rect x="42" y="24" width="10" height="14" rx="3" fill="$2"/>
+  <path d="M12 47v7M22 47v7M32 47v7M42 47v7M52 47v7" stroke="$2" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+</svg>
+SVG
+}
+
+mkdir -p "$ICONS"
+mk ram-warn "#f5b94a"
+mk ram-crit "#f2555a"
+
+warned=0
+crit_count=0
+last_crit=0
+used=0
+left=0
+
+read_mem() {
+  local total avail
+  read -r total avail < <(awk '/MemTotal/ {t=$2} /MemAvailable/ {a=$2} END {print t, a}' /proc/meminfo)
+  used=$(( (total - avail) * 100 / total ))
+  left=$(awk -v a="$avail" 'BEGIN {printf "%.1f", a/1048576}')
+}
+
+# alert <urgency> <icon name> <title>
+alert() {
+  notify-send -a "RAM Watch" -u "$1" -i "$ICONS/$2.svg" "$3" "${used}% used, ${left} GiB left"
+  echo "$3: ${used}% used, ${left} GiB left"
+}
+
+echo "ram-watch started: warn=${WARN}% crit=${CRIT}% repeat=${REPEAT}s max=${MAX_CRIT}"
+
+while true; do
+  sleep "$INTERVAL"
+  now=$(date +%s)
+  read_mem
+
+  if (( used >= CRIT )); then
+    warned=1   # already past the warning level, don't send it afterwards
+    if (( crit_count < MAX_CRIT && now - last_crit >= REPEAT )); then
+      crit_count=$(( crit_count + 1 ))
+      last_crit=$now
+      alert critical ram-crit "RAM critical (${crit_count}/${MAX_CRIT})"
+    fi
+  else
+    # Critical cycle is over: reset so the next climb starts fresh.
+    crit_count=0
+    last_crit=0
+    if (( used >= WARN )); then
+      if (( warned == 0 )); then
+        warned=1
+        alert normal ram-warn "RAM high"
+      fi
+    elif (( used < WARN - 5 )); then
+      warned=0
+    fi
+  fi
+done
+

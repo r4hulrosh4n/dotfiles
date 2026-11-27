@@ -1,0 +1,18 @@
+binds {
+  // Window layout controls
+  Mod+Comma  { consume-or-expel-window-left; }
+  Mod+Period { consume-or-expel-window-right; }
+  Mod+R { switch-preset-column-width; }
+  Mod+Shift+R { reset-window-height; }
+  Mod+X { maximize-column; }
+  Mod+v { toggle-window-floating; }
+  Mod+Slash { switch-focus-between-floating-and-tiling; }
+  Mod+Shift+F { fullscreen-window; }
+
+  Mod+T { toggle-column-tabbed-display; }
+  Mod+Minus { set-column-width "-10%"; }
+  Mod+Equal { set-column-width "+10%"; }
+
+  Mod+Shift+Equal { set-window-height "+10%"; }
+  Mod+Shift+Minus { set-window-height "-10%"; }
+}

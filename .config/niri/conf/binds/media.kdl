@@ -1,0 +1,20 @@
+binds {
+  // Brightness / volume (keyboard shortcuts)
+  Alt+Shift+Equal { spawn "brightnessctl" "set" "+5%"; }
+  Alt+Shift+Minus { spawn "brightnessctl" "set" "5%-"; }
+
+  Alt+Equal { spawn "wpctl" "set-volume" "-l" "1.8" "@DEFAULT_AUDIO_SINK@" "0.05+"; }
+  Alt+Minus { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"; }
+
+  // Media keys
+  XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05+"; }
+  XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"; }
+  XF86AudioMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+  XF86AudioMicMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+  XF86TouchpadToggle allow-when-locked=true { spawn "niri" "msg" "input" "toggle" "touchpad"; }
+
+  Xf86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "set" "+5%"; }
+  Xf86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+  Alt+Prior allow-when-locked=true { spawn "light" "-A" "1"; }
+  Alt+Next allow-when-locked=true { spawn "light" "-U" "1"; }
+}

@@ -1,0 +1,11 @@
+binds {
+  // Vicinae launcher
+  Mod+Space { spawn "sh" "-c" "vicinae vicinae://toggle && vicinae vicinae://pop_to_root"; }
+  Mod+M { spawn "vicinae" "vicinae://launch/core/search-emojis"; }
+  Mod+B { spawn "vicinae" "vicinae://launch/@Gelei/store.vicinae.bluetooth/devices"; }
+  Mod+N { spawn "vicinae" "vicinae://launch/@dagimg-dot/store.vicinae.wifi-commander/manage-saved-networks"; }
+  Mod+C { spawn "vicinae" "vicinae://launch/clipboard/history"; }
+  Mod+I { spawn "vicinae" "vicinae://launch/ai/last-chat"; }
+  Mod+Shift+N { spawn "vicinae" "vicinae://launch/@maggie/store.raycast.todo-list/index"; }
+  Mod+Shift+I { spawn "vicinae" "vicinae://launch/ai/conversations"; }
+}

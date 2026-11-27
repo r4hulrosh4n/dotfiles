@@ -1,0 +1,43 @@
+// Window layout and appearance
+layout {
+  background-color "transparent"
+  gaps 8
+  // center-focused-column "always"
+
+  focus-ring {
+    off
+  }
+  preset-column-widths {
+    proportion 0.5
+    proportion 0.75
+    proportion 1.0
+  }
+
+  insert-hint {
+    color "#FFFFFF10"
+  }
+
+  tab-indicator {
+    hide-when-single-tab
+    place-within-column
+    gap 4
+    width 2
+    length total-proportion=0.6
+    position "left"
+    gaps-between-tabs 20
+    corner-radius 12
+    active-color "#e9e9e9E6"
+    inactive-color "#FFFFFF20"
+  }
+}
+
+recent-windows {
+  open-delay-ms 150
+
+  highlight {
+    active-color "#FFFFFF10"
+    urgent-color "#FF878710"
+    padding 20
+    corner-radius 12
+  }
+}

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# @raycast.schemaVersion 1
+# @raycast.title Start Emulator
+# @raycast.mode silent
+source ~/.local/share/vicinae/emulator-env.sh
+QT_QPA_PLATFORM=xcb setsid -f /opt/android-sdk/emulator/emulator -avd pixel -no-snapshot-load >/tmp/emulator.log 2>&1

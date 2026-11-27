@@ -1,0 +1,28 @@
+input {
+  keyboard {
+    xkb {
+      layout "us"
+      options "ctrl:ralt_rctrl"
+    }
+    repeat-delay 300
+    repeat-rate 100
+  }
+
+  touchpad {
+    // off
+    dwt
+    dwtp
+    natural-scroll
+    accel-speed 0.4
+    tap
+  }
+
+  mouse {
+    accel-speed 0.4
+  }
+
+  trackpoint {
+    accel-speed 0.0
+  }
+  focus-follows-mouse
+}

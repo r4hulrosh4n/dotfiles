@@ -1,14 +1,17 @@
 [Unit]
 Description=Swayidle Service
-After=default.target
+After=graphical-session.target
+PartOf=graphical-session.target
 
 [Service]
 ExecStart=/usr/bin/swayidle -w \
-    timeout 600 '/usr/bin/swaylock --image ~/.config/swaylock/locked.png --clock & swaymsg "output * dpms off"' \
-    resume 'swaymsg "output * dpms on" && brightnessctl set 100%' \
-    before-sleep '/usr/bin/swaylock --image ~/.config/swaylock/locked.png --clock'
+    timeout 600 'pgrep -x swaylock >/dev/null || swaylock -f --screenshots --clock --indicator --effect-scale 1.5 --effect-blur 7x5' \
+    timeout 660 'pgrep -x swaylock >/dev/null && niri msg action power-off-monitors' \
+    timeout 1800 'systemctl suspend' \
+    resume 'niri msg action power-on-monitors && brightnessctl set 100%%' \
+    before-sleep 'pgrep -x swaylock >/dev/null || swaylock -f --screenshots --clock --indicator --effect-scale 1.5 --effect-blur 7x5'
 Restart=on-failure
+RestartSec=3
 
 [Install]
-WantedBy=default.target
-
+WantedBy=graphical-session.target

@@ -1,0 +1,18 @@
+// Screenshot save location
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
+
+binds {
+  // Screenshots
+  Mod+P { screenshot-screen; }
+  Mod+Shift+P { screenshot; }
+  Print { screenshot; }
+  Ctrl+Print { screenshot-screen; }
+  Alt+Print { screenshot-window; }
+  Mod+Alt+P { spawn "sh" "-c" "wl-paste --type image/png | swappy -f -"; }
+
+  // Screenrecording
+  Mod+Q { spawn "sh" "-c" "mkdir -p ~/Videos/recordings && FILENAME=~/Videos/recordings/$(date '+%Y-%m-%d_%H-%M-%S').mp4 && if pgrep -x wl-screenrec > /dev/null; then pkill -INT wl-screenrec; else wl-screenrec --output=eDP-1 --max-fps 60 --audio --audio-device bluez_output.98_47_44_15_6B_4F.1.monitor -f \"$FILENAME\"; fi"; }
+
+  // Screenrecording selected
+  Mod+Shift+Q { spawn "sh" "-c" "mkdir -p ~/Videos/recordings && FILENAME=~/Videos/recordings/$(date '+%Y-%m-%d_%H-%M-%S').mp4 && if pgrep -x wl-screenrec > /dev/null; then pkill -INT wl-screenrec; else GEOMETRY=$(slurp -b '#00000066' -c '#ffffffff' -w 2) && [ -n \"$GEOMETRY\" ] && wl-screenrec --geometry=\"$GEOMETRY\" --max-fps 60 --audio --audio-device bluez_output.98_47_44_15_6B_4F.1.monitor -f \"$FILENAME\"; fi"; }
+}

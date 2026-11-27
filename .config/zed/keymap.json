@@ -9,13 +9,38 @@
   {
     "context": "Workspace",
     "bindings": {
-      // "shift shift": "file_finder::Toggle"
-    }
+      "shift shift": "file_finder::Toggle",
+      "alt-s": "project_panel::Toggle",
+      "alt-l": "agent::ToggleFocus",
+      "alt-h": "agent::ToggleFocus",
+      "alt-e": "terminal_panel::Toggle",
+      "alt-b": "workspace::ToggleRightDock",
+      "alt-g": "git_panel::ToggleFocus",
+      "alt-;": "multi_workspace::ToggleWorkspaceSidebar"
+    },
   },
   {
-    "context": "Editor",
+    "context": "Editor && vim_mode == insert",
     "bindings": {
-      // "j k": ["workspace::SendKeystrokes", "escape"]
-    }
-  }
+      "j j": "vim::NormalBefore",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == normal",
+    "bindings": {
+      "space h": "buffer_search::Dismiss",
+      "t k": "pane::ActivateLastItem",
+      "t j": ["pane::ActivateItem", 0],
+      "t h": "pane::ActivatePreviousItem",
+      "t l": "pane::ActivateNextItem",
+      "t d": "pane::CloseActiveItem",
+      "v s": "pane::SplitRight",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == visual",
+    "bindings": {
+      "ctrl-y": "editor::Copy",
+    },
+  },
 ]

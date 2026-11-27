@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+
+set -eo pipefail
+
+# ask for sudo once and keep it alive during long installs
+sudo -v
+while true; do sleep 60; sudo -n true; kill -0 "$$" || exit; done 2>/dev/null &
+
+SETUP_DIRECTORY=$(realpath "$(dirname "$0")")
+
+# prints a package list without comments and blank lines
+read_list() {
+    grep -vE '^\s*(#|$)' "$1"
+}
+
+create_directories() {
+    mkdir -p ~/Myfile ~/Developer ~/.config ~/.local/bin
+}
+
+apply_pacman_conf() {
+    sudo install -bm644 "$SETUP_DIRECTORY/etc/pacman.conf" /etc/pacman.conf
+}
+
+update_system() {
+    sudo pacman -Syu --noconfirm
+}
+
+install_paru() {
+    if ! command -v paru &> /dev/null; then
+        sudo pacman -S --noconfirm --needed git base-devel clang
+        (
+            cd "$(mktemp -d)"
+            git clone https://aur.archlinux.org/paru.git .
+            makepkg -si --noconfirm
+        )
+    fi
+}
+
+setup_flatpak() {
+    sudo pacman -S --noconfirm --needed flatpak
+    flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+}
+
+setup_audio() {
+    sudo pacman -S --noconfirm --needed \
+        pipewire pipewire-alsa pipewire-jack pipewire-pulse \
+        gst-plugin-pipewire libpulse wireplumber sof-firmware
+}
+
+setup_bluetooth() {
+    sudo pacman -S --noconfirm --needed bluez bluez-utils
+    sudo systemctl enable bluetooth
+}
+
+setup_network_manager() {
+    sudo pacman -S --noconfirm --needed networkmanager wpa_supplicant
+    sudo systemctl enable NetworkManager
+}
+
+setup_firewall() {
+    sudo pacman -S --noconfirm --needed firewalld
+    sudo systemctl enable firewalld
+}
+
+setup_brightness_control() {
+    sudo pacman -S --noconfirm --needed brightnessctl
+    sudo usermod -aG video "$USER"
+}
+
+enable_fstrim() {
+    sudo systemctl enable fstrim.timer
+}
+
+install_packages() {
+    read_list "$SETUP_DIRECTORY/aur-packages" | paru -S --needed --noconfirm -
+
+    mapfile -t apps < <(read_list "$SETUP_DIRECTORY/flatpak-packages")
+    if [ "${#apps[@]}" -gt 0 ]; then
+        flatpak install --user -y flathub "${apps[@]}"
+    fi
+}
+
+setup_greetd() {
+    sudo pacman -S --noconfirm --needed greetd greetd-tuigreet
+    sudo install -bDm644 "$SETUP_DIRECTORY/etc/greetd/config.toml" /etc/greetd/config.toml
+    sudo install -bDm644 "$SETUP_DIRECTORY/etc/systemd/system/greetd.service.d/quiet.conf" \
+        /etc/systemd/system/greetd.service.d/quiet.conf
+    sudo systemctl enable greetd
+}
+
+setup_stow() {
+    sudo pacman -S --noconfirm --needed stow
+    cd "$HOME/dotfiles"
+    stow .
+    cd - > /dev/null
+}
+
+set_default_shell() {
+    sudo pacman -S --noconfirm --needed zsh
+    sudo chsh -s /usr/bin/zsh "$USER"
+}
+
+enable_user_services() {
+    systemctl --user daemon-reload
+    for path in "$HOME"/.config/systemd/user/*.service; do
+        [ -f "$path" ] || continue
+        unit=$(basename "$path")
+        if grep -q '^\[Install\]' "$path"; then
+            systemctl --user enable "$unit"
+        fi
+    done
+}
+
+run_step "Creating directories"            create_directories
+run_step "Applying pacman.conf"            apply_pacman_conf
+run_step "Updating the system"             update_system
+run_step "Installing paru"                 install_paru
+run_step "Setting up Flatpak"              setup_flatpak
+run_step "Installing audio (PipeWire)"     setup_audio
+run_step "Setting up Bluetooth"            setup_bluetooth
+run_step "Setting up NetworkManager"       setup_network_manager
+run_step "Setting up the firewall"         setup_firewall
+run_step "Setting up brightness control"   setup_brightness_control
+run_step "Enabling fstrim"                 enable_fstrim
+run_step "Installing AUR and Flatpak packages" install_packages
+run_step "Setting up greetd"               setup_greetd
+run_step "Stowing dotfiles"                setup_stow
+run_step "Setting zsh as default shell"    set_default_shell
+run_step "Enabling user services"          enable_user_services
+
+echo
+read -rp "All done. Reboot now? [y/N] " answer
+if [[ "$answer" =~ ^[Yy]$ ]]; then
+    reboot
+fi
+

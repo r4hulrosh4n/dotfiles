@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+BAT=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -n1)
+[[ -z $BAT ]] && exit 0   # no battery (desktop), nothing to watch
+
+DIR="${XDG_RUNTIME_DIR:-/tmp}"
+STATE="$DIR/battery-watch.level"
+BRIGHT="$DIR/battery-watch.brightness"
+PROFILE="$DIR/battery-watch.profile"
+ICONS="$HOME/.local/share/battery-watch/icons"
+
+# Generate the notification icons (cheap, rewritten on every start)
+# mk <name> <color> <fill percent> [bolt]
+mk() {
+  local w=$(( 36 * $3 / 100 )) bolt=""
+  [[ -n $4 ]] && bolt='<path d="M33 22 24 33h7l-2 9 10-12h-7z" fill="#0b0b10"/>'
+  cat > "$ICONS/$1.svg" <<EOF
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="6" y="18" width="46" height="28" rx="7" fill="none" stroke="$2" stroke-width="3" opacity=".55"/>
+  <rect x="53" y="28" width="5" height="8" rx="2" fill="$2" opacity=".55"/>
+  <rect x="11" y="23" width="$w" height="18" rx="4" fill="$2"/>
+  $bolt
+</svg>
+EOF
+}
+
+mkdir -p "$ICONS"
+mk b20  "#f5b94a" 20
+mk b15  "#f58a4a" 15
+mk b10  "#f2555a" 10
+mk b5   "#f2555a" 5
+mk bchg "#5be08a" 70 bolt
+
+# notify <urgency> <icon name> <title> <body>
+# synchronous hint replaces the previous battery notification instead of stacking
+notify() {
+  notify-send -a "Battery" -u "$1" -i "$ICONS/$2.svg" \
+    -h string:x-canonical-private-synchronous:battery-watch \
+    -h int:value:"$cap" \
+    "$3" "$4"
+}
+
+while true; do
+  cap=$(<"$BAT/capacity")
+  status=$(<"$BAT/status")
+
+  # Charging or above 20%: do nothing, but undo our changes if we made any
+  if [[ $status != "Discharging" || $cap -gt 20 ]]; then
+    if [[ -f $STATE ]]; then
+      [[ -s $PROFILE ]] && powerprofilesctl set "$(<"$PROFILE")"
+      [[ -s $BRIGHT ]] && brightnessctl set "$(<"$BRIGHT")" -q
+      rm -f "$STATE" "$BRIGHT" "$PROFILE"
+      notify normal bchg "Charging" "Power profile and brightness restored."
+    fi
+    sleep 30
+    continue
+  fi
+
+  # Current threshold (smallest one we are at or below)
+  level=100
+  for t in 20 15 10 5; do
+    (( cap <= t )) && level=$t
+  done
+
+  last=$(cat "$STATE" 2>/dev/null || echo 100)
+
+  if (( level < last )); then
+    echo "$level" > "$STATE"
+
+    # Apply saving mode once per discharge
+    if [[ ! -f $PROFILE ]]; then
+      powerprofilesctl get > "$PROFILE"
+      brightnessctl get > "$BRIGHT"
+      powerprofilesctl set power-saver
+      cur=$(brightnessctl get); max=$(brightnessctl max)
+      (( cur * 100 / max > 30 )) && brightnessctl set 30% -q   # only ever lowers
+    fi
+    case $level in
+      20) notify normal b20 "Low battery" \
+            "${cap}% remaining. Power saver has been enabled and screen brightness reduced." ;;
+      15) notify normal b15 "Battery running low" \
+            "${cap}% remaining. Connect your charger soon to avoid interruption." ;;
+      10) notify critical b10 "Battery critically low" \
+            "${cap}% remaining. Connect your charger now. The system will suspend at 5%." ;;
+      5)  notify critical b5  "Battery nearly empty" \
+            "${cap}% remaining. The system will suspend in 5 seconds to protect your work."
+          sleep 5
+          if [[ $(<"$BAT/status") == "Discharging" ]]; then
+            systemctl suspend
+            echo 10 > "$STATE"   # after resume, level 5 fires again if still unplugged
+          fi ;;
+    esac
+  fi
+
+  sleep 30
+done

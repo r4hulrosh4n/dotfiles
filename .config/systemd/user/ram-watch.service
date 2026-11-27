@@ -1,0 +1,12 @@
+[Unit]
+Description=RAM usage watcher
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/ram-watch
+Restart=on-failure
+Slice=background.slice
+
+[Install]
+WantedBy=graphical-session.target
