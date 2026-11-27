@@ -22,7 +22,9 @@ read_list() {
 }
 
 create_directories() {
-    mkdir -p ~/Desktop ~/Documents ~/Downloads ~/Videos/recordings ~/Myfile ~/Developer ~/.config ~/.local/bin
+    sudo pacman -S --noconfirm --needed xdg-user-dirs
+    xdg-user-dirs-update
+    mkdir -p ~/Pictures/Screenshots ~/Videos/recordings ~/Myfile ~/Developer ~/.config ~/.local/bin
 }
 
 apply_pacman_conf() {
