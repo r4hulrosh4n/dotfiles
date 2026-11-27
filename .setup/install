@@ -80,9 +80,16 @@ enable_fstrim() {
 }
 
 install_packages() {
+    local -a aur missing apps
     mapfile -t aur < <(read_list "$SETUP_DIRECTORY/aur-packages")
-    if [ "${#aur[@]}" -gt 0 ]; then
-        paru -S --needed --noconfirm "${aur[@]}"
+
+    missing=()
+    for pkg in "${aur[@]}"; do
+        pacman -Qq "$pkg" &> /dev/null || missing+=("$pkg")
+    done
+
+    if [ "${#missing[@]}" -gt 0 ]; then
+        paru -S --needed --noconfirm "${missing[@]}"
     fi
 
     mapfile -t apps < <(read_list "$SETUP_DIRECTORY/flatpak-packages")
