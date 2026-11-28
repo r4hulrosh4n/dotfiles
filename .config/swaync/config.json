@@ -22,14 +22,19 @@
   "hide-on-action": true,
   "widgets": ["title", "dnd", "notifications"],
   "widget-config": {
-    "title": { "text": "Notifications", "clear-all-button": true, "button-text": "Clear" },
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear"
+    },
     "dnd": { "text": "Do Not Disturb" }
   },
   "scripts": {
     "sound-normal": {
       "exec": "pw-play /home/rahul/.config/swaync/sound/normal.ogg",
       "urgency": "Normal",
-      "app-name": "(?i)^(?!.*(zen|firefox|brave|chromium)).*$"
+      "app-name": "(?i)^(?!.*(zen|firefox|brave|chromium)).*$",
+      "summary": "(?i)^(?!.*screenshot).*$"
     },
     "sound-critical": {
       "exec": "pw-play /home/rahul/.config/swaync/sound/critical.ogg",

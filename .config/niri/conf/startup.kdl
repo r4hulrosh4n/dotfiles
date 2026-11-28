@@ -5,7 +5,6 @@ spawn-at-startup "quickshell" "-c" "minimap"
 spawn-at-startup "vicinae" "server"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "warp-taskbar"
-
 spawn-at-startup "/home/rahul/.local/bin/no-wallpaper"
 
 // GTK/GNOME theme settings
