@@ -5,31 +5,31 @@ indicator-radius=100
 indicator-thickness=4
 indicator-caps-lock
 
-# solid dark center (same as before)
-inside-color=1c1c1e
-inside-clear-color=1c1c1e
-inside-caps-lock-color=1c1c1e
-inside-ver-color=1c1c1e
-inside-wrong-color=1c1c1e
+# solid near-black center
+inside-color=111111
+inside-clear-color=111111
+inside-caps-lock-color=111111
+inside-ver-color=111111
+inside-wrong-color=111111
 
-# ring: neutral when idle, color only on state change
-ring-color=3a3a3c
-ring-clear-color=0a84ff
-ring-caps-lock-color=ff9f0a
-ring-ver-color=30d158
-ring-wrong-color=ff453a
+# ring: dark when idle, brightness changes on state
+ring-color=2a2a2a
+ring-clear-color=6e6e6e
+ring-caps-lock-color=b0b0b0
+ring-ver-color=8a8a8a
+ring-wrong-color=ffffff
 
-text-color=f2f2f7
-text-clear-color=0a84ff
-text-caps-lock-color=ff9f0a
-text-ver-color=30d158
-text-wrong-color=ff453a
+text-color=cfcfcf
+text-clear-color=6e6e6e
+text-caps-lock-color=b0b0b0
+text-ver-color=8a8a8a
+text-wrong-color=ffffff
 
-# typing feedback: soft gray segment instead of bright color
-key-hl-color=8e8e93
-bs-hl-color=ff453a
-caps-lock-key-hl-color=ff9f0a
-caps-lock-bs-hl-color=ff453a
+# typing feedback
+key-hl-color=8a8a8a
+bs-hl-color=e0e0e0
+caps-lock-key-hl-color=b0b0b0
+caps-lock-bs-hl-color=e0e0e0
 
 # hidden elements
 line-color=00000000
@@ -40,4 +40,12 @@ line-wrong-color=00000000
 separator-color=00000000
 layout-bg-color=00000000
 layout-border-color=00000000
-layout-text-color=8e8e93
+layout-text-color=6e6e6e
+
+screenshots
+effect-blur=12x6
+indicator-idle-visible
+clock
+disable-caps-lock-text
+ignore-empty-password
+show-failed-attempts

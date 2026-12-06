@@ -14,4 +14,4 @@ spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "color-scheme" 
 spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "icon-theme" "Colloid-dark"
 
 // Set wallpaper
-spawn-at-startup "sh" "-c" "swaybg --image $HOME/.config/niri/bg/default.png --mode fill"
+spawn-at-startup "sh" "-c" "swaybg --image $HOME/Pictures/Wallpapers/default.png --mode fill"

@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# random-wallpaper: pick a random wallpaper from a folder, never the same one twice in a row.
+set -euo pipefail
+
+WALL_DIR="${1:-$HOME/Pictures/Wallpapers}"
+STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/random-wallpaper/last"
+
+mkdir -p "$(dirname "$STATE_FILE")"
+
+# Collect image files
+mapfile -d '' walls < <(
+  find -L "$WALL_DIR" -type f \
+    \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.bmp' \) \
+    -print0
+)
+
+if (( ${#walls[@]} == 0 )); then
+  echo "No wallpapers found in $WALL_DIR" >&2
+  exit 1
+fi
+
+# Previously selected wallpaper (empty on first run)
+last=""
+[[ -f "$STATE_FILE" ]] && last="$(<"$STATE_FILE")"
+
+# Exclude the previous one; if it's the only image, fall back to the full list
+candidates=()
+for w in "${walls[@]}"; do
+  [[ "$w" != "$last" ]] && candidates+=("$w")
+done
+(( ${#candidates[@]} > 0 )) || candidates=("${walls[@]}")
+
+pick="${candidates[RANDOM % ${#candidates[@]}]}"
+
+# Apply with swaybg: start the new one first, then kill the old one (no flicker)
+old_pids="$(pgrep -x swaybg || true)"
+setsid swaybg -i "$pick" -m fill >/dev/null 2>&1 &
+sleep 0.3
+if [[ -n "$old_pids" ]]; then
+  kill $old_pids 2>/dev/null || true
+fi
+
+printf '%s' "$pick" > "$STATE_FILE"
+echo "Wallpaper: $pick"

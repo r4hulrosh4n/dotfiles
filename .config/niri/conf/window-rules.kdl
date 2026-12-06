@@ -3,6 +3,7 @@ window-rule {
   default-column-width { proportion 0.75; }
   clip-to-geometry true
   draw-border-with-background false
+  min-height 200
 
   border {
     on
@@ -10,13 +11,13 @@ window-rule {
     active-color "#FFFFFF1A"
     inactive-color "#FFFFFF05"
   }
+
 }
 
 // Floating window appearance
 window-rule {
   match is-floating=true
   // block-out-from "screen-capture" kind="hide"
-
   shadow {
     on
     softness 12
@@ -24,56 +25,37 @@ window-rule {
     offset x=0 y=0
     draw-behind-window false
     color "#00000070"
-    inactive-color "#00000020"
+    inactive-color "#00000030"
   }
-
   focus-ring {
     off
   }
-
   border {
     off
   }
-
   background-effect {
-    blur true
     xray false
   }
 }
 
-// Picture-in-Picture windows
 window-rule {
   match app-id="zen$" title="^Picture-in-Picture$"
   match title="^Picture in picture$"
-
   open-floating true
   open-focused false
   default-floating-position x=32 y=32 relative-to="bottom-left"
-
-  background-effect {
-    blur false
-  }
 }
 
-// Blur only for translucent apps
 window-rule {
   match app-id="^kitty$"
-  match app-id="org.gnome.Nautilus$"
-
   background-effect {
-    blur true
-    xray true
+    xray false
   }
 }
 
-// Per-app sizing
 window-rule {
-  match app-id="zed"
-  default-column-width { proportion 1.0; }
-}
-
-window-rule {
-  match app-id="org.gnome.Nautilus$"
+  match title="Little Zen"
+  match app-id="Nautilus"
   match app-id="Fragments$"
   match app-id="^spotify$"
   default-column-width { proportion 0.5; }

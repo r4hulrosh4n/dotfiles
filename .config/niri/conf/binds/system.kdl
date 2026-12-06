@@ -4,25 +4,23 @@ binds {
   Mod+Escape { spawn-sh "vicinae close; niri msg action toggle-overview"; }
   Mod+O { spawn-sh "vicinae close; niri msg action toggle-overview"; }
   Mod+Shift+E { quit; }
+  Mod+Semicolon { spawn "swaylock"; }
   Mod+Shift+W { spawn "sh" "-c" "pgrep -x waybar > /dev/null && pkill waybar || waybar &"; }
 
   // Apps
   Mod+Return { spawn "kitty"; }
   Mod+A { close-window; }
   Mod+E { spawn "nautilus"; }
+  Mod+S { spawn "com.spotify.Client"; }
   Mod+Z { spawn "zeditor"; }
   Mod+W { spawn "zen-browser";}
   Mod+Shift+C { spawn "hyprpicker" "-a";}
-  // Mod+U { spawn "sh" "-c" "pkill -x wlinhibit || (wlinhibit & sleep 0.2); pkill -RTMIN+8 waybar"; }
   Mod+U { spawn "sh" "-c" "if systemctl --user is-active --quiet swayidle.service; then systemctl --user stop swayidle.service; else systemctl --user start swayidle.service; fi; pkill -RTMIN+8 waybar"; }
-  Mod+G { spawn "~/.local/bin/ai-replace-selection"; }
-  Mod+D { spawn "vicinae" "dictation" "toggle"; }
 
-  // LockScreen
-  Mod+Semicolon { spawn "swaylock" "--screenshots" "--clock" "--indicator" "--effect-scale" "1.5" "--effect-blur" "7x5"; }
 
   // Wallpaper toggle
-  Mod+Shift+T { spawn "sh" "-c" "pgrep -x swaybg > /dev/null && pkill swaybg || swaybg --image \"$(ls ~/.config/niri/bg/* | shuf -n 1)\" --mode fill &"; }
+  // Mod+Shift+T { spawn "sh" "-c" "pgrep -x swaybg > /dev/null && pkill swaybg || swaybg --image \"$(ls ~/.config/niri/bg/* | shuf -n 1)\" --mode fill &"; }
+  Mod+Shift+T { spawn "/home/rahul/.local/bin/random-wallpaper"; }
 
   // Monitor scaling toggle
   Mod+Shift+Z { spawn "sh" "-c" "current_scale=$(niri msg outputs | grep -A 6 'eDP-1' | grep 'Scale' | awk '{print $2}'); [[ \"$current_scale\" == \"1.125\" ]] && niri msg output eDP-1 scale 1 || niri msg output eDP-1 scale 1.125"; }

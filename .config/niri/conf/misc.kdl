@@ -3,6 +3,11 @@ hotkey-overlay {
   skip-at-startup
 }
 
+// vicinae: focus browser on tab select
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
+
 // Touch gestures
 gestures {
   hot-corners {

@@ -21,6 +21,18 @@ window#waybar {
   padding: 0 0.8em;
 }
 
+tooltip {
+  background: rgba(20, 20, 20, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+tooltip label {
+  color: rgba(255, 255, 255, 0.87);
+  padding: 4px 8px;
+}
+
 #workspaces {
   padding: 0 0.3em;
   min-width: 120px;

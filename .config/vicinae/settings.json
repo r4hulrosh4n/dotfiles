@@ -136,10 +136,16 @@
                "enabled": false
             },
             "conversations": {
-               "enabled": true
+               "enabled": false
+            },
+            "create-command": {
+               "enabled": false
             },
             "last-chat": {
                "enabled": false
+            },
+            "manage-commands": {
+               "enabled": true
             },
             "quick": {
                "enabled": true
@@ -248,13 +254,22 @@
          }
       },
       "browser-extension": {
-         "enabled": false,
+         "enabled": true,
          "entrypoints": {
+            "browse-bookmarks": {
+               "alias": "Bookmarks"
+            },
+            "browse-history": {
+               "enabled": false
+            },
             "browse-tabs": {
                "enabled": true
             },
-            "shortcut-active-tab": {
+            "clear-history": {
                "enabled": false
+            },
+            "shortcut-active-tab": {
+               "enabled": true
             }
          }
       },
@@ -339,7 +354,7 @@
             "language": "en",
             "sound": true,
             "pauseMedia": true,
-            "dictationAction": "copy"
+            "dictationAction": "paste"
          },
          "entrypoints": {
             "add-vocab": {
@@ -379,7 +394,15 @@
          }
       },
       "manage-shortcuts": {
-         "enabled": false
+         "enabled": false,
+         "entrypoints": {
+            "create": {
+               "enabled": false
+            },
+            "manage": {
+               "enabled": false
+            }
+         }
       },
       "media": {
          "enabled": true,
@@ -419,6 +442,22 @@
             },
             "volume-up": {
                "enabled": false
+            }
+         }
+      },
+      "notes": {
+         "preferences": {
+            "defaultDirectory": "",
+            "directories": []
+         },
+         "entrypoints": {
+            "create": {
+               "enabled": false
+            }
+         },
+         "tools": {
+            "read": {
+               "policy": "ask"
             }
          }
       },
@@ -464,6 +503,13 @@
             "customDirs": [
                "/home/rahul/.local/bin"
             ]
+         }
+      },
+      "shortcuts": {
+         "entrypoints": {
+            "sct-e08c795b072b": {
+               "enabled": false
+            }
          }
       },
       "snippets": {

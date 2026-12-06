@@ -5,11 +5,11 @@ PartOf=graphical-session.target
 
 [Service]
 ExecStart=/usr/bin/swayidle -w \
-    timeout 600 'pgrep -x swaylock >/dev/null || swaylock -f --screenshots --clock --indicator --effect-scale 1.5 --effect-blur 7x5' \
+    timeout 600 'pgrep -x swaylock >/dev/null || swaylock -f' \
     timeout 660 'pgrep -x swaylock >/dev/null && niri msg action power-off-monitors' \
     timeout 1800 'systemctl suspend' \
     resume 'niri msg action power-on-monitors && brightnessctl set 100%%' \
-    before-sleep 'pgrep -x swaylock >/dev/null || swaylock -f --screenshots --clock --indicator --effect-scale 1.5 --effect-blur 7x5'
+    before-sleep 'pgrep -x swaylock >/dev/null || swaylock -f'
 Restart=on-failure
 RestartSec=3
 

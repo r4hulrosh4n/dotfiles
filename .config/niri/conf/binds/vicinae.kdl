@@ -6,6 +6,9 @@ binds {
   Mod+N { spawn "vicinae" "vicinae://launch/@dagimg-dot/store.vicinae.wifi-commander/manage-saved-networks"; }
   Mod+C { spawn "vicinae" "vicinae://launch/clipboard/history"; }
   Mod+I { spawn "vicinae" "vicinae://launch/ai/last-chat"; }
-  Mod+Shift+N { spawn "vicinae" "vicinae://launch/@maggie/store.raycast.todo-list/index"; }
+  Mod+Shift+N { spawn "vicinae" "vicinae://launch/notes/search"; }
+  Mod+Shift+M { spawn "vicinae" "vicinae://launch/@maggie/store.raycast.todo-list/index"; }
   Mod+Shift+I { spawn "vicinae" "vicinae://launch/ai/conversations"; }
+  Mod+D { spawn "vicinae" "dictation" "toggle"; }
+  Mod+G { spawn "vicinae" "vicinae://launch/ai-commands/1aaa6b07-e3a8-4741-ad24-ac936ff5f8ff"; }
 }

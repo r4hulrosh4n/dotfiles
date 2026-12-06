@@ -31,7 +31,7 @@
   },
 
   "custom/caffeine": {
-    "exec": "systemctl --user is-active --quiet swayidle.service || printf '\\uf0f4 CAF'",
+    "exec": "systemctl --user is-active --quiet swayidle.service || echo '  CAF'",
     "interval": 2,
     "signal": 8,
     "tooltip": false
@@ -44,8 +44,8 @@
   },
 
   "mpris": {
-    "format": "  {title} · {artist}",
-    "format-paused": "  {title} · {artist}",
+    "format": "  {title} - {artist}",
+    "format-paused": "  {title} - {artist}",
     "format-stopped": "",
     "status-icons": {
       "playing": "",
@@ -107,13 +107,14 @@
   },
 
   "network": {
+    "interval": 2,
     "format-wifi": "{icon} {essid}",
     "tooltip-format-wifi": "Signal strength: {signalStrength}%\nLocal IP: {ipaddr}\nGateway: {gwaddr}",
     "format-ethernet": "󰈀 {ifname}",
     "tooltip-format": "Local IP: {ipaddr}\nGateway: {gwaddr}",
     "format-linked": "󰀦 {ifname} (No IP)",
     "format-disconnected": "󰀦 {ifname}",
-    "format-alt": "{ipaddr}/{cidr} - {bandwidthDownBits}",
+    "format-alt": "󰇚 {bandwidthDownBytes}",
     "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"]
   },
 
@@ -142,10 +143,10 @@
     "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
     "tooltip": true,
     "format-icons": {
-      "default": "󱐋",
-      "performance": " Max",
-      "balanced": " Mid",
-      "power-saver": " Eco"
+      "default": "",
+      "performance": " Max",
+      "balanced": " Bal",
+      "power-saver": " Eco"
     }  
   },
 

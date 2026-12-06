@@ -1,6 +1,6 @@
 overview {
   backdrop-color "#1e1e1e"
-  zoom 0.35
+  zoom 0.3
   workspace-shadow {
     off
     softness 100

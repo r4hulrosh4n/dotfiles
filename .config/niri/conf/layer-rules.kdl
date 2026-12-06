@@ -18,7 +18,6 @@ layer-rule {
   match namespace="^swaync"
   geometry-corner-radius 14
   background-effect {
-    blur true
     xray false
   }
 }
