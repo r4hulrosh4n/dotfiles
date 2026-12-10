@@ -8,10 +8,9 @@ window-rule {
   border {
     on
     width 1
-    active-color "#FFFFFF1A"
-    inactive-color "#FFFFFF05"
+    active-color "#252322"
+    inactive-color "#101010"
   }
-
 }
 
 // Floating window appearance
@@ -26,9 +25,6 @@ window-rule {
     draw-behind-window false
     color "#00000070"
     inactive-color "#00000030"
-  }
-  focus-ring {
-    off
   }
   border {
     off
@@ -59,6 +55,11 @@ window-rule {
   match app-id="Fragments$"
   match app-id="^spotify$"
   default-column-width { proportion 0.5; }
+}
+
+window-rule {
+  match app-id="zed"
+  default-column-width { proportion 1.0; }
 }
 
 window-rule {

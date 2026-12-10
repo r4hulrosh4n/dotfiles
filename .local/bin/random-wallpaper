@@ -2,7 +2,7 @@
 # random-wallpaper: pick a random wallpaper from a folder, never the same one twice in a row.
 set -euo pipefail
 
-WALL_DIR="${1:-$HOME/Pictures/Wallpapers}"
+WALL_DIR="${1:-$HOME/.config/niri/bg}"
 STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/random-wallpaper/last"
 
 mkdir -p "$(dirname "$STATE_FILE")"

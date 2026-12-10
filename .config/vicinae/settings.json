@@ -104,7 +104,7 @@
          },
          "entrypoints": {
             "processes": {
-               "enabled": false
+               "enabled": true
             }
          }
       },
@@ -115,6 +115,13 @@
             },
             "import-todos": {
                "enabled": false
+            }
+         }
+      },
+      "@rithvikvibhu/store.vicinae.arch-packages": {
+         "entrypoints": {
+            "search-arch-packages": {
+               "alias": "aur"
             }
          }
       },
@@ -133,7 +140,7 @@
          },
          "entrypoints": {
             "chat": {
-               "enabled": false
+               "enabled": true
             },
             "conversations": {
                "enabled": false

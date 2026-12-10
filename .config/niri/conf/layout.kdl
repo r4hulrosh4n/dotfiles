@@ -3,7 +3,6 @@ layout {
   background-color "transparent"
   gaps 8
   // center-focused-column "always"
-
   focus-ring {
     off
   }

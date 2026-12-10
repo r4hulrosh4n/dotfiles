@@ -95,7 +95,7 @@
   },
   "dock": "right",
   "default_model": {
-    "effort": "high",
+    "effort": "low",
     "provider": "openrouter",
     "model": "deepseek/deepseek-v4.1-flash",
     "enable_thinking": true

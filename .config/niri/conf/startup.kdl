@@ -11,7 +11,8 @@ spawn-at-startup "/home/rahul/.local/bin/no-wallpaper"
 spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "cursor-theme" "phinger-cursors-light"
 spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "cursor-size" "24"
 spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "color-scheme" "prefer-dark"
-spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "icon-theme" "Colloid-dark"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "icon-theme" "Colloid-Dark"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "gtk-theme" "phocus"
 
 // Set wallpaper
-spawn-at-startup "sh" "-c" "swaybg --image $HOME/Pictures/Wallpapers/default.png --mode fill"
+spawn-at-startup "sh" "-c" "swaybg --image $HOME/.config/niri/bg/default.png --mode fill"

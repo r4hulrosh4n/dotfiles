@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# @raycast.schemaVersion 1
+# @raycast.title Start Emulator
+# @raycast.mode silent
+# @raycast.icon 📱
+# @raycast.packageName 
+# @raycast.description Start or stop the Android emulator
+
+export PATH="$PATH:/opt/android-sdk/platform-tools:/opt/android-sdk/emulator"
+
+export SCRIPT="$(readlink -f "$0")"
+# The folder Vicinae watches (not the symlink target's folder, if it is a symlink).
+export SCRIPT_DIR="$(dirname "$0")"
+
+# Overwrites the title in place (same inode, same size, one write),
+# then nudges Vicinae by creating and removing a marker file in the scripts folder.
+# Titles are padded to 14 chars ("Start Emulator" is 14), so they must stay <= 14.
+set_title() {
+  local off
+  off=$(grep -b -m1 '^# @raycast.title ' "$SCRIPT" | cut -d: -f1)
+  printf '# @raycast.title %-14s' "$1" |
+    dd of="$SCRIPT" bs=64 seek="$off" oflag=seek_bytes conv=notrunc status=none
+  : > "$SCRIPT_DIR/.vicinae-refresh" && rm -f "$SCRIPT_DIR/.vicinae-refresh"
+}
+export -f set_title
+
+# Running? Stop it.
+if pgrep -x emulator >/dev/null || pgrep -f "[q]emu-system" >/dev/null; then
+  pkill -9 -x emulator
+  pkill -9 -f "[q]emu-system"
+  pkill -9 -f "[e]mulator.*crash-service"
+  adb kill-server >/dev/null 2>&1
+  set_title "Start Emulator"
+  echo "Emulator stopped"
+  exit 0
+fi
+
+# Otherwise start it.
+source ~/.local/share/vicinae/emulator-env.sh
+QT_QPA_PLATFORM=xcb setsid -f /opt/android-sdk/emulator/emulator -avd pixel -no-snapshot-load >/tmp/emulator.log 2>&1
+set_title "Stop Emulator"
+
+# If the emulator exits on its own (window closed, crash), put the title back.
+setsid -f bash -c '
+  sleep 5
+  while pgrep -x emulator >/dev/null || pgrep -f "[q]emu-system" >/dev/null; do sleep 3; done
+  set_title "Start Emulator"
+' >/dev/null 2>&1
+
+echo "Emulator started"

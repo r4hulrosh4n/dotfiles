@@ -35,7 +35,7 @@
     "interval": 2,
     "signal": 8,
     "tooltip": false
-},
+  },
 
   "niri/workspaces": {
     "format": "",
@@ -67,9 +67,10 @@
 
   "clock": {
     "timezone": "Asia/Kolkata",
-    "format": "󰅐 {:%a %I:%M %p}",
+    // "format": "󰅐 {:%a %I:%M %p}",
+    "format": "󰥔 {:%a %I:%M %p}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-    "format-alt": "󰃰 {:%a %d.%m.%Y %I:%M %p}"
+    "format-alt": "󰥔 {:%a %d.%m.%Y %I:%M %p}"
   },
 
   "cpu": {

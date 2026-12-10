@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# @raycast.schemaVersion 1
+# @raycast.title Stop Tanpura 
+# @raycast.mode silent
+# @raycast.icon 🪕
+# @raycast.packageName 
+# @raycast.description Start or stop the Tanpura drone for a practice session
+
+FILE="$HOME/Music/Tanpura.opus"
+
+export SCRIPT="$(readlink -f "$0")"
+# The folder Vicinae watches (not the symlink target's folder, if it is a symlink).
+export SCRIPT_DIR="$(dirname "$0")"
+
+# Overwrites the title in place (same inode, same size, one write),
+# then nudges Vicinae by creating and removing a marker file in the scripts folder.
+# Titles are padded to 13 chars ("Start Tanpura" is 13), so they must stay <= 13.
+set_title() {
+  local off
+  off=$(grep -b -m1 '^# @raycast.title ' "$SCRIPT" | cut -d: -f1)
+  printf '# @raycast.title %-13s' "$1" |
+    dd of="$SCRIPT" bs=64 seek="$off" oflag=seek_bytes conv=notrunc status=none
+  : > "$SCRIPT_DIR/.vicinae-refresh" && rm -f "$SCRIPT_DIR/.vicinae-refresh"
+}
+export -f set_title
+
+# Running? Stop everything.
+if pgrep -f "[T]anpura.opus" >/dev/null; then
+  set_title "Start Tanpura"
+  pkill -f "[T]anpura.opus"
+  echo "Tanpura stopped"
+  exit 0
+fi
+
+[[ -f "$FILE" ]] || { echo "Tanpura.opus not found"; exit 1; }
+
+VPID="$(pgrep -o -x vicinae)"
+
+setsid bash -c '
+  if [[ -n "$2" ]]; then
+    ( while kill -0 "$2" 2>/dev/null; do sleep 2; done
+      set_title "Start Tanpura"
+      pkill -f "[T]anpura.opus" ) &
+  fi
+
+  while pw-play --volume=1 "$1"; do :; done
+  set_title "Start Tanpura"
+  pkill -f "[T]anpura.opus"
+' _ "$FILE" "$VPID" >/dev/null 2>&1 &
+
+set_title "Stop Tanpura"
+echo "Tanpura started"
